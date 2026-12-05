@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   siSpotify,
   siSnapchat,
@@ -7,6 +8,7 @@ import {
   siTiktok,
   siChessdotcom,
   siSteam,
+  siValorant,
   siLetterboxd,
   siDiscord,
   siGithub,
@@ -67,9 +69,8 @@ function BrandMark({ icon, name, className }: { icon: BrandIcon; name: string; c
 type LinkItem = {
   name: string;
   note: string;
-  url: string;
   icon: BrandIcon;
-};
+} & ({ url: string; copyText?: never } | { url?: never; copyText: string });
 
 type Section = {
   label: string;
@@ -83,7 +84,6 @@ export const SECTIONS: Section[] = [
     delay: 200,
     links: [
       { name: "GitHub", note: "Code, repos, experiments", url: "https://github.com/Abido-tt", icon: siGithub },
-      { name: "Steam", note: "Library, achievements", url: "https://s.team/p/jtrw-bfkn/KDNVNTHJ", icon: siSteam },
     ],
   },
   {
@@ -91,6 +91,8 @@ export const SECTIONS: Section[] = [
     delay: 300,
     links: [
       { name: "Chess.com", note: "+700 Rapid Rating", url: "https://www.chess.com/member/Abidott", icon: siChessdotcom },
+      { name: "Steam", note: "Library, achievements", url: "https://s.team/p/jtrw-bfkn/KDNVNTHJ", icon: siSteam },
+      { name: "Valorant", note: "Silver player", copyText: "Abido#505", icon: siValorant },
     ],
   },
   {
@@ -109,12 +111,58 @@ export const SECTIONS: Section[] = [
       { name: "TikTok", note: "Short clips", url: "https://www.tiktok.com/@www.iamfuckingcrazy.com?_r=1", icon: siTiktok },
       { name: "Snapchat", note: "Snaps", url: "https://www.snapchat.com/add/tt_3ooo?share_id=vMtMKiyDPaY&locale=en-EG", icon: siSnapchat },
       { name: "Facebook", note: "Profile", url: "https://www.facebook.com/share/1Bst3kRjYP/", icon: siFacebook },
-      { name: "Discord", note: "communities", url: "https://discord.gg/xera6cWP", icon: siDiscord },
+      { name: "Discord", note: "My profile", url: "https://discord.com/users/790953471159042058", icon: siDiscord },
     ],
   },
 ];
 
-function Index() {
+const linkClassName = "identity-link group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-glass/40 px-4 py-3.5 ring-1 ring-border backdrop-blur-xl transition-colors duration-200 hover:bg-glass/70 hover:ring-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+
+function LinkRow({ link }: { link: LinkItem }) {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const content = (
+    <>
+      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-background/60 ring-1 ring-border">
+        <BrandMark icon={link.icon} name={link.name} className="size-4.5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-medium text-foreground">{link.name}</span>
+        <span className="block truncate text-xs text-muted-foreground">{link.note}</span>
+      </span>
+      <span aria-live={link.copyText ? "polite" : undefined} className="font-mono text-xs text-muted-foreground transition-transform duration-200 group-hover:translate-x-1">
+        {link.copyText ? (copyStatus === "copied" ? "Copied!" : copyStatus === "failed" ? "Copy failed" : "Copy") : "↗"}
+      </span>
+    </>
+  );
+
+  if (link.copyText) {
+    return (
+      <button
+        type="button"
+        aria-label={`Copy ${link.name} username ${link.copyText}`}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(link.copyText);
+            setCopyStatus("copied");
+          } catch {
+            setCopyStatus("failed");
+          }
+        }}
+        className={`${linkClassName} w-full cursor-pointer text-left`}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+      {content}
+    </a>
+  );
+}
+
+export function Index() {
   return (
     <div className="identity-page relative min-h-dvh overflow-clip bg-background text-foreground">
       <div aria-hidden="true" className="identity-backdrop" />
@@ -160,30 +208,7 @@ function Index() {
               {section.label}
             </h2>
             <div className="flex flex-col gap-2.5">
-              {section.links.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="identity-link group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-glass/40 px-4 py-3.5 ring-1 ring-border backdrop-blur-xl transition-colors duration-200 hover:bg-glass/70 hover:ring-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-background/60 ring-1 ring-border">
-                    <BrandMark icon={link.icon} name={link.name} className="size-4.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-foreground">
-                      {link.name}
-                    </span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {link.note}
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="font-mono text-xs text-muted-foreground transition-transform duration-200 group-hover:translate-x-1">
-                    ↗
-                  </span>
-                </a>
-              ))}
+              {section.links.map((link) => <LinkRow key={link.name} link={link} />)}
             </div>
           </section>
         ))}
