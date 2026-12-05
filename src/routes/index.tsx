@@ -90,7 +90,7 @@ export const SECTIONS: Section[] = [
     label: "02 — Play",
     delay: 300,
     links: [
-      { name: "Chess.com", note: "+700 Rabid Rating", url: "https://www.chess.com/member/Abidott", icon: siChessdotcom },
+      { name: "Chess.com", note: "+700 Rapid Rating", url: "https://www.chess.com/member/Abidott", icon: siChessdotcom },
     ],
   },
   {
@@ -143,7 +143,7 @@ function Index() {
           </p>
           <div className="mt-4 flex items-center justify-center gap-3 font-mono text-[10px] uppercase text-muted-foreground">
             <span className="text-accent">●</span>
-            <span>3OOO</span>
+            <span>abido.dev</span>
             <span className="opacity-30"></span>
             <span></span>
           </div>
