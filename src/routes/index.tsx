@@ -105,7 +105,7 @@ export const SECTIONS: Section[] = [
     label: "04 — Communication",
     delay: 500,
     links: [
-      { name: "Instagram", note: "Daily, stories", url: "https://www.instagram.com/3ooo_tt", icon: siInstagram },
+      { name: "Instagram", note: "Daily, stories", url: "https://www.instagram.com/abido.dev", icon: siInstagram },
       { name: "TikTok", note: "Short clips", url: "https://www.tiktok.com/@www.iamfuckingcrazy.com?_r=1", icon: siTiktok },
       { name: "Snapchat", note: "Snaps", url: "https://www.snapchat.com/add/tt_3ooo?share_id=vMtMKiyDPaY&locale=en-EG", icon: siSnapchat },
       { name: "Facebook", note: "Profile", url: "https://www.facebook.com/share/1Bst3kRjYP/", icon: siFacebook },
