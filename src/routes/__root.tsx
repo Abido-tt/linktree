@@ -125,6 +125,8 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"3e19c4605d6b4c46a7664f6053e22eb9"}' />
+        <script defer src="https://clippza-analytics.abido.workers.dev/tracker.js?site=linktree" />
         <Scripts />
       </body>
     </html>
@@ -138,6 +140,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <main><Outlet /></main>
+      <footer className="pb-6 text-center text-xs text-muted-foreground"><Link to="/privacy" className="underline underline-offset-4">Privacy</Link></footer>
     </QueryClientProvider>
   );
 }
