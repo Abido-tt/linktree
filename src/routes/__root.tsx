@@ -140,7 +140,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <main><Outlet /></main>
-      <footer className="pb-6 text-center text-xs text-muted-foreground"><Link to="/privacy" className="underline underline-offset-4">Privacy</Link></footer>
     </QueryClientProvider>
   );
 }
